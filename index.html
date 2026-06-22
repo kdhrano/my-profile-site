@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>홍길동 - 백엔드 개발자 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            margin-left: 4px;
+            background-color: #ffffff;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-blur {
+            transition: all 0.3s ease;
+        }
+
+        .nav-blur.scrolled {
+            @apply bg-white shadow-lg;
+        }
+
+        .skill-card {
+            @apply transition-all duration-300;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-card:hover {
+            @apply transform scale-105;
+            box-shadow: 0 12px 24px rgba(33, 150, 243, 0.2);
+        }
+
+        .project-card {
+            @apply transition-all duration-300 cursor-pointer;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-card:hover {
+            @apply transform -translate-y-3;
+            box-shadow: 0 20px 40px rgba(33, 150, 243, 0.25);
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+        }
+
+        .project-card .project-image {
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #c8e6e1 0%, #1e88e5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+            background-size: 40px 40px;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .gradient-bg::after {
+            content: '';
+            position: absolute;
+            bottom: 50px;
+            right: 100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+            background-size: 60px 60px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .dot-pattern {
+            background-image:
+                radial-gradient(circle, #e0e7ff 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .banner-slide {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800">
+    <!-- ============================================
+         네비게이션 바
+         개인 정보 수정: 이름 변경 가능
+         ============================================ -->
+    <nav id="navbar" class="nav-blur sticky top-0 z-50 bg-white bg-opacity-80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-3xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
+                <a href="#home">KDH</a>
+            </div>
+            <div class="hidden md:flex gap-8 ml-auto">
+                <a href="#about" class="text-slate-700 hover:text-blue-600 transition font-medium">소개</a>
+                <a href="#skills" class="text-slate-700 hover:text-blue-600 transition font-medium">기술</a>
+                <a href="#projects" class="text-slate-700 hover:text-blue-600 transition font-medium">프로젝트</a>
+                <a href="#contact" class="text-slate-700 hover:text-blue-600 transition font-medium">연락처</a>
+            </div>
+            <button id="menu-toggle" class="md:hidden text-slate-800 ml-auto">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- 모바일 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#about" class="block py-2 hover:text-blue-600 font-medium">소개</a>
+                <a href="#skills" class="block py-2 hover:text-blue-600 font-medium">기술</a>
+                <a href="#projects" class="block py-2 hover:text-blue-600 font-medium">프로젝트</a>
+                <a href="#contact" class="block py-2 hover:text-blue-600 font-medium">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         Hero Section
+         개인 정보 수정: 이름, 역할, 소개
+         ============================================ -->
+    <section id="home" class="gradient-bg min-h-screen flex items-center justify-center px-4 py-20">
+        <div class="hero-content text-center max-w-4xl w-full">
+            <div class="banner-slide bg-gradient-to-r from-cyan-100 via-blue-400 to-blue-600 rounded-xl p-12 md:p-16 text-white relative">
+                <div class="absolute inset-0 rounded-xl overflow-hidden opacity-30">
+                    <div class="absolute top-0 right-0 w-96 h-96 bg-white rounded-full mix-blend-multiply filter blur-3xl"></div>
+                    <div class="absolute -bottom-8 left-20 w-72 h-72 bg-white rounded-full mix-blend-multiply filter blur-3xl"></div>
+                </div>
+                <div class="banner-content relative z-20">
+                    <div class="mb-6">
+                        <div class="inline-block bg-white bg-opacity-20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                            🚀 웰컴 투 마이 포트폴리오
+                        </div>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4 fade-in drop-shadow-lg">
+                        안녕하세요, 저는 홍길동입니다
+                    </h1>
+                    <p class="text-xl md:text-2xl font-semibold mb-6 drop-shadow">
+                        <span id="role-text"></span><span class="typing-cursor"></span>
+                    </p>
+                    <p class="text-sm md:text-base text-blue-50 mb-8 leading-relaxed drop-shadow max-w-2xl mx-auto">
+                        서버와 데이터를 다루는 백엔드 개발자입니다.<br>
+                        안정적이고 확장 가능한 시스템을 설계하는 것을 좋아합니다.<br>
+                        새로운 기술을 배우고 문제를 해결하는 과정을 즐깁니다.
+                    </p>
+                    <a href="#projects" class="inline-block bg-white hover:bg-opacity-90 text-blue-600 px-8 py-3 rounded-lg font-semibold transition shadow-lg">
+                        프로젝트 보기
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         About Section
+         ============================================ -->
+    <section id="about" class="py-20 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center fade-in">소개</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="w-full h-80 bg-gradient-to-br from-cyan-300 to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-user-circle text-white text-9xl opacity-30"></i>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold mb-4">백엔드 개발자</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        저는 효율적이고 확장 가능한 백엔드 시스템을 구축하는 데 열정이 있습니다.
+                        데이터베이스 설계부터 API 개발까지 전반적인 서버 개발 경험을 가지고 있습니다.
+                    </p>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        문제 해결을 좋아하며, 깔끔한 코드와 아키텍처를 지향합니다.
+                        팀 협업을 중요하게 생각하고, 지속적인 학습을 통해 성장하고 있습니다.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        새로운 기술 스택을 빠르게 학습하고 적용할 수 있습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Skills Section
+         개인 정보 수정: 기술 스택 카드 추가/제거
+         ============================================ -->
+    <section id="skills" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center fade-in">기술 스택</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Node.js -->
+                <div class="skill-card bg-white p-6 text-center">
+                    <div class="text-5xl mb-4 text-green-500">
+                        <i class="fab fa-node-js"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">Node.js</h3>
+                    <p class="text-sm text-slate-500">런타임</p>
+                </div>
+
+                <!-- Python -->
+                <div class="skill-card bg-white p-6 text-center">
+                    <div class="text-5xl mb-4 text-blue-600">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">Python</h3>
+                    <p class="text-sm text-slate-500">백엔드</p>
+                </div>
+
+                <!-- Java -->
+                <div class="skill-card bg-white p-6 text-center">
+                    <div class="text-5xl mb-4 text-orange-500">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">Java</h3>
+                    <p class="text-sm text-slate-500">엔터프라이즈</p>
+                </div>
+
+                <!-- Git -->
+                <div class="skill-card bg-white p-6 text-center">
+                    <div class="text-5xl mb-4 text-red-500">
+                        <i class="fab fa-git-alt"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">Git</h3>
+                    <p class="text-sm text-slate-500">버전관리</p>
+                </div>
+
+                <!-- Docker -->
+                <div class="skill-card bg-white p-6 text-center">
+                    <div class="text-5xl mb-4 text-blue-400">
+                        <i class="fab fa-docker"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">Docker</h3>
+                    <p class="text-sm text-slate-500">컨테이너</p>
+                </div>
+
+                <!-- PostgreSQL -->
+                <div class="skill-card bg-white p-6 text-center">
+                    <div class="text-5xl mb-4 text-blue-700">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">PostgreSQL</h3>
+                    <p class="text-sm text-slate-500">데이터베이스</p>
+                </div>
+
+                <!-- REST API -->
+                <div class="skill-card bg-white p-6 text-center">
+                    <div class="text-5xl mb-4 text-violet-500">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">REST API</h3>
+                    <p class="text-sm text-slate-500">API 설계</p>
+                </div>
+
+                <!-- Linux -->
+                <div class="skill-card bg-white p-6 text-center">
+                    <div class="text-5xl mb-4 text-orange-600">
+                        <i class="fab fa-linux"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">Linux</h3>
+                    <p class="text-sm text-slate-500">운영체제</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Projects Section
+         개인 정보 수정: 프로젝트 제목, 설명, 기술
+         ============================================ -->
+    <section id="projects" class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center fade-in">프로젝트</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-white overflow-hidden">
+                    <div class="project-image h-40 bg-gradient-to-br from-cyan-300 to-blue-500"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">이커머스 API 플랫폼</h3>
+                        <p class="text-slate-600 mb-4 text-sm">
+                            Node.js와 PostgreSQL을 활용한 확장 가능한 이커머스 백엔드 API 서버입니다.
+                            인증, 상품 관리, 주문 처리 등의 핵심 기능을 구현했습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">Node.js</span>
+                            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">PostgreSQL</span>
+                            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">REST API</span>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:text-blue-700 font-semibold text-sm flex items-center gap-2">
+                            GitHub에서 보기 <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-white overflow-hidden">
+                    <div class="project-image h-40 bg-gradient-to-br from-violet-500 to-purple-400"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">실시간 채팅 서버</h3>
+                        <p class="text-slate-600 mb-4 text-sm">
+                            WebSocket을 이용한 실시간 채팅 시스템입니다.
+                            Redis를 활용하여 메시지 큐를 관리하고 수평 확장이 가능하도록 설계했습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-700 text-xs px-3 py-1 rounded-full">WebSocket</span>
+                            <span class="bg-purple-100 text-purple-700 text-xs px-3 py-1 rounded-full">Redis</span>
+                            <span class="bg-purple-100 text-purple-700 text-xs px-3 py-1 rounded-full">Socket.io</span>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:text-blue-700 font-semibold text-sm flex items-center gap-2">
+                            GitHub에서 보기 <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-white overflow-hidden">
+                    <div class="project-image h-40 bg-gradient-to-br from-green-500 to-emerald-400"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">데이터 분석 대시보드</h3>
+                        <p class="text-slate-600 mb-4 text-sm">
+                            Python과 FastAPI를 이용한 데이터 분석 플랫폼입니다.
+                            대규모 데이터셋을 효율적으로 처리하고 시각화 API를 제공합니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">Python</span>
+                            <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">FastAPI</span>
+                            <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">Pandas</span>
+                        </div>
+                        <a href="#" class="text-blue-500 hover:text-blue-700 font-semibold text-sm flex items-center gap-2">
+                            GitHub에서 보기 <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Contact Section
+         개인 정보 수정: 이메일, GitHub 링크
+         ============================================ -->
+    <section id="contact" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-8 fade-in">연락처</h2>
+            <p class="text-lg text-slate-600 mb-12">
+                프로젝트나 협업에 관심이 있으신가요? 언제든 연락 주세요!
+            </p>
+
+            <!-- 연락 버튼 -->
+            <div class="flex flex-col md:flex-row gap-8 justify-center mb-12">
+                <a href="mailto:kdhrano@gmail.com" class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-xl font-semibold transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-envelope"></i> 이메일 보내기
+                </a>
+                <a href="https://github.com" target="_blank" class="bg-slate-800 hover:bg-slate-900 text-white px-8 py-3 rounded-xl font-semibold transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fab fa-github"></i> GitHub 방문
+                </a>
+            </div>
+
+            <!-- 간단한 연락 폼 (UI만) -->
+            <form class="bg-white rounded-xl p-8" onsubmit="event.preventDefault(); alert('이 폼은 UI 예시입니다.');">
+                <div class="mb-6">
+                    <label class="block text-left font-semibold mb-2">이름</label>
+                    <input type="text" placeholder="이름을 입력하세요" class="w-full border border-slate-200 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-left font-semibold mb-2">이메일</label>
+                    <input type="email" placeholder="이메일을 입력하세요" class="w-full border border-slate-200 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-left font-semibold mb-2">메시지</label>
+                    <textarea placeholder="메시지를 입력하세요" rows="4" class="w-full border border-slate-200 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition shadow-lg">
+                    메시지 전송
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Footer
+         ============================================ -->
+    <footer class="bg-slate-900 text-white py-20 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="mb-4 text-lg">© 2024 홍길동. All rights reserved.</p>
+            <div class="flex justify-center gap-8 mt-8">
+                <a href="https://github.com" target="_blank" class="hover:text-blue-400 transition transform hover:scale-110">
+                    <i class="fab fa-github text-3xl"></i>
+                </a>
+                <a href="mailto:kdhrano@gmail.com" class="hover:text-blue-400 transition transform hover:scale-110">
+                    <i class="fas fa-envelope text-3xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 타이핑 애니메이션
+        const roles = ['백엔드 개발자', 'Node.js 개발자', '시스템 설계자', '문제 해결 전문가'];
+        let roleIndex = 0;
+        let charIndex = 0;
+        const roleText = document.getElementById('role-text');
+
+        function typeRole() {
+            if (charIndex < roles[roleIndex].length) {
+                roleText.textContent += roles[roleIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(typeRole, 100);
+            } else {
+                setTimeout(() => {
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    charIndex = 0;
+                    roleText.textContent = '';
+                    typeRole();
+                }, 2000);
+            }
+        }
+
+        typeRole();
+
+        // 네비게이션 바 스크롤 효과
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 모바일 메뉴 토글
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 링크 클릭 시 모바일 메뉴 닫기
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Intersection Observer - 스크롤 시 섹션 fade-in
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // fade-in 클래스가 없는 요소에만 observer 적용
+        document.querySelectorAll('h2, h3, p, .skill-card, .project-card').forEach(el => {
+            if (!el.classList.contains('fade-in')) {
+                observer.observe(el);
+            }
+        });
+    </script>
+</body>
+</html>
